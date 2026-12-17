@@ -1,0 +1,65 @@
+# MEMORY.md — Estado Vivo del Proyecto YTMAlarm
+
+> **Instrucción para agentes:** Actualizar este archivo al cierre de cada fase o cuando se tome una decisión arquitectónica relevante. Mantenerlo conciso y factual.
+
+## Estado Actual
+
+- **Fase activa:** Fase 0 completada (pendiente verificación en CI tras primer `git push` a `main`). Lista para iniciar Fase 1.
+- **Último build APK exitoso:** Pendiente de ejecución en GitHub Actions (sin Android SDK local).
+- **Versión actual:** `0.1.0-alpha` (`versionCode = 1`).
+
+## Versiones Fijadas (Fase 0 — `compileSdk = 35`, `minSdk = 26`, JVM 17)
+
+- **Gradle:** `8.13` (`-bin.zip`, `distributionSha256Sum = 20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78`, wrapper JAR SHA-256 `81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f`)
+- **AGP:** `8.9.1`
+- **Kotlin:** `2.1.21` (`kotlin-android`, `kotlin-compose`, `kotlin-serialization`)
+- **KSP:** `2.1.21-2.0.1`
+- **Hilt:** `2.56.2` + `androidx.hilt:hilt-navigation-compose:1.2.0`
+- **Room:** `2.7.1`
+- **Compose BOM:** `2025.05.00` (compatible con `compileSdk = 35`; `2025.08.00`+ requiere `compileSdk = 36`)
+- **AndroidX Core / Activity / Lifecycle / Navigation:** `core-ktx:1.16.0`, `activity-compose:1.10.1`, `lifecycle-*:2.9.0`, `navigation-compose:2.9.0`
+- **Media3:** `1.11.0` (`media3-exoplayer`, `media3-exoplayer-hls`, `media3-exoplayer-dash`, `media3-session`)
+- **InnerTubeX:** `com.github.MetrolistGroup.innertubex:innertubex:v0.14.0` (JitPack, filtro de contenido incluyendo `com.github.MetrolistGroup.innertubex` y `com.github.MetrolistGroup.quackjs`)
+- **Red, Imágenes, Persistencia y Seguridad:** `okhttp:4.12.0`, `coil3:3.1.0` (`coil-compose`, `coil-network-okhttp`), `datastore-preferences:1.1.7`, `tink-android:1.17.0`
+- **Corrutinas / Serialización / Tests:** `kotlinx-coroutines-*:1.10.2`, `kotlinx-serialization-json:1.8.1`, `junit:4.13.2`
+- **Notas del setup:** La máquina local tiene JDK 25 y no tiene Android SDK ni `gradle` instalado; el wrapper se generó directamente desde `gradle-8.13-bin.zip` oficial y el build/test se ejecuta en GitHub Actions con Temurin JDK 17 (`ubuntu-latest`).
+
+## Decisiones Arquitectónicas Tomadas (ADR)
+
+- **[ADR-001] Stack Nativo sin Android Studio:** Se eligió Kotlin + Jetpack Compose + Gradle CLI + GitHub Actions para garantizar compatibilidad total con `AlarmManager.setAlarmClock()`, `FullScreenIntent`, `ForegroundService` y Media3 sin requerir Android Studio local.
+- **[ADR-002] Motor de YouTube Music:** Se encapsulará `InnerTubeX` (`v0.14.0`) detrás de la interfaz `MusicSourceRepository`. La autenticación se realiza mediante `WebView` a `music.youtube.com` capturando cookies de sesión cifradas localmente.
+- **[ADR-003] Estrategia de Fallback:** Timeout máximo de **8 segundos** desde que se dispara la alarma hasta que ExoPlayer entra en `STATE_READY`. Cualquier fallo (sin red, 403, cookie vencida, playlist vacía, excepción de extractor) conmuta al tono de alarma predeterminado del sistema (`RingtoneManager.TYPE_ALARM`).
+- **[ADR-004] Comportamiento de "Solo hoy":** Cuando `repeatDaysBitmask == 0`, la alarma calcula la próxima vez que ocurra esa hora (hoy si es futura; mañana si ya pasó hoy, mostrándolo explícitamente al usuario) y se desactiva automáticamente (`isEnabled = false`) al terminar o ser detenida.
+- **[ADR-005] Auto-apagado por duración:** Cada alarma tiene `durationMinutes` (default `5 min`). El timer corre dentro de `AlarmPlaybackService` con `SystemClock.elapsedRealtime()` para resistir cambios de reloj del sistema.
+
+## Modelo de Datos Base (Referencia Rápida)
+
+- `AlarmEntity`:
+  - `id: Long` (PK, autoincrement)
+  - `hour: Int` (0..23)
+  - `minute: Int` (0..59)
+  - `label: String`
+  - `isEnabled: Boolean`
+  - `repeatDaysBitmask: Int` (0 = una sola vez / solo hoy; bits 0..6 = Lun..Dom)
+  - `durationMinutes: Int` (1..120, default 5)
+  - `playlistId: String?` (null = usar tono del sistema directamente)
+  - `playlistTitle: String?`
+  - `shufflePlaylist: Boolean` (default true)
+  - `createdAtEpochMs: Long`
+- `CachedPlaylistEntity`:
+  - `playlistId: String` (PK)
+  - `title: String`
+  - `trackCount: Int`
+  - `thumbnailUrl: String?`
+  - `lastSyncedEpochMs: Long`
+
+## Riesgos Conocidos y Mitigaciones
+
+- **Fabricantes con ahorro de batería agresivo (Xiaomi/MIUI, Samsung, Oppo):** Agregar en la pantalla de ajustes una guía rápida con accesos directos a `ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, permiso de alarmas exactas y `USE_FULL_SCREEN_INTENT` (Android 14+).
+- **Cambios internos en YouTube/InnerTube:** Mantener el extractor aislado en `data/ytm/` para poder actualizar versión de `InnerTubeX` o sustituir por `NewPipeExtractor` sin tocar el motor de alarmas.
+- **Expiración de cookies de YouTube Music:** Detectar errores `401/403` al sincronizar playlists y mostrar banner no intrusivo "Sesión expirada — Re-vincular YouTube Music" en la pantalla principal (mientras tanto, las alarmas seguirán sonando con el tono fallback).
+
+## Historial de Sesiones
+
+- **[Inicialización]:** Creados `AGENTS.md`, `MEMORY.md`, `DESIGN.md` e `IMPLEMENTATION_PLAN.md`. Pendiente ejecutar Fase 0.
+- **[Fase 0]:** Configurado proyecto Gradle Kotlin DSL + Version Catalog (`gradle/libs.versions.toml`), Gradle Wrapper `8.13` (`-bin.zip` con checksums verificados), skill `.agents/skills/android-alarm-reliability/SKILL.md`, `AndroidManifest.xml` con los 10 permisos requeridos, `YtmAlarmApplication`, `MainActivity` mínima en Compose, `BootstrapUnitTest` y `.github/workflows/build-apk.yml`. Pendiente primer `git push` para validar el workflow en GitHub Actions.

@@ -1,0 +1,54 @@
+{
+  "skills": {
+    "compose-component-design": {
+      "commit": "8f03eaf5e4254a30ac3e7d3d3b6b5f0bd61c7e54",
+      "computedHash": "834339beb676fb17e6c99ce69418314b9bbb7bc6f071c5bd8293fb414431747a",
+      "skillPath": "skills/compose-component-design/SKILL.md",
+      "source": "chrisbanes/skills",
+      "sourceType": "github"
+    },
+    "compose-state-and-effects": {
+      "commit": "8f03eaf5e4254a30ac3e7d3d3b6b5f0bd61c7e54",
+      "computedHash": "014876335d01bf3f04966a1d9e1e955cfb0eeb76985a6e0821f416aa405d674b",
+      "skillPath": "skills/compose-state-and-effects/SKILL.md",
+      "source": "chrisbanes/skills",
+      "sourceType": "github"
+    },
+    "gradle-best-practices": {
+      "commit": "02d98d4ed55c422fd718aa909aa0c2fab3519c83",
+      "computedHash": "4d7858023d2adf43a1fb2f0c818447df2c37a2a9bbef64d3d84db117cb702e80",
+      "skillPath": "skills/gradle-best-practices/SKILL.md",
+      "source": "gradle/gradle-skills",
+      "sourceType": "github"
+    },
+    "gradle-run": {
+      "commit": "8f03eaf5e4254a30ac3e7d3d3b6b5f0bd61c7e54",
+      "computedHash": "d65bf873b90fa22805c42606b1acf13f09efb6d957c367b3f90444bafd00c4b7",
+      "skillPath": "skills/gradle-run/SKILL.md",
+      "source": "chrisbanes/skills",
+      "sourceType": "github"
+    },
+    "gradle-wrapper-upgrade": {
+      "commit": "02d98d4ed55c422fd718aa909aa0c2fab3519c83",
+      "computedHash": "e1dd42ffc7bf959d1dace4054be7ff8c974c0ce1bd51919b929aa44a7a619480",
+      "skillPath": "skills/gradle-wrapper-upgrade/SKILL.md",
+      "source": "gradle/gradle-skills",
+      "sourceType": "github"
+    },
+    "kotlin-concurrency-and-flow": {
+      "commit": "8f03eaf5e4254a30ac3e7d3d3b6b5f0bd61c7e54",
+      "computedHash": "ed845c840aea54ba426ba324b168cb1e4b21d25fc3a8775b0eca202a7c8cccb8",
+      "skillPath": "skills/kotlin-concurrency-and-flow/SKILL.md",
+      "source": "chrisbanes/skills",
+      "sourceType": "github"
+    },
+    "modern-jetpack-compose": {
+      "commit": "6d86fdc95d2b7ffcbd48d4c1c628a1c69f781648",
+      "computedHash": "f7d4d378dff23771af16ecdd6ffb307a14676acbd35bfcc1f52becf39bedc2ff",
+      "skillPath": "modern-jetpack-compose/SKILL.md",
+      "source": "anhvt52/jetpack-compose-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
