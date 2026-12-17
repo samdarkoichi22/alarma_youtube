@@ -20,6 +20,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Install Android API 37 SDK platform
+        run: |
+          SDK_PATH="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER="$SDK_PATH/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --install "platforms;android-37.0" || "$SDKMANAGER" --install "platforms;android-37"
+          if [ -d "$SDK_PATH/platforms/android-37.0" ] && [ ! -e "$SDK_PATH/platforms/android-37" ]; then
+            ln -s "$SDK_PATH/platforms/android-37.0" "$SDK_PATH/platforms/android-37"
+          fi
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
