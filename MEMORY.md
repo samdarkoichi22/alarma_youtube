@@ -12,7 +12,7 @@
 
 - **Gradle:** `9.3.1` (`-bin.zip`, `distributionSha256Sum = b266d5ff6b90eada6dc3b20cb090e3731302e553a27c5d3e4df1f0d76beaff06`, wrapper JAR SHA-256 `b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13`)
 - **AGP:** `9.1.1` (soporte nativo para `compileSdk = 37` / `platforms;android-37.0` y Kotlin integrado)
-- **Kotlin:** `2.2.10` (`kotlin-compose`, `kotlin-serialization`; `kotlin-android` omitido por soporte integrado en AGP 9.x)
+- **Kotlin:** `2.5.0` (`kotlin-compose`, `kotlin-serialization`; `kotlin-android` omitido por soporte integrado en AGP 9.x; alineado con `innertubex:v0.14.0` compilado con Kotlin 2.5.0)
 - **KSP:** `2.3.6`
 - **Hilt:** `2.59.2` + `androidx.hilt:hilt-navigation-compose:1.2.0`
 - **Room:** `2.7.1`
