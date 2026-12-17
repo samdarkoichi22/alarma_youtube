@@ -8,7 +8,7 @@
 - **Último build APK exitoso:** Pendiente de ejecución en GitHub Actions (sin Android SDK local).
 - **Versión actual:** `0.1.0-alpha` (`versionCode = 1`).
 
-## Versiones Fijadas (Fase 0 — `compileSdk = 35`, `minSdk = 26`, JVM 17)
+## Versiones Fijadas (Fase 0 — `compileSdk = 37`, `targetSdk = 35`, `minSdk = 26`, JVM 17)
 
 - **Gradle:** `8.13` (`-bin.zip`, `distributionSha256Sum = 20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78`, wrapper JAR SHA-256 `81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f`)
 - **AGP:** `8.9.1`
@@ -22,7 +22,7 @@
 - **InnerTubeX:** `com.github.MetrolistGroup.innertubex:innertubex:v0.14.0` (JitPack, filtro de contenido incluyendo `com.github.MetrolistGroup.innertubex` y `com.github.MetrolistGroup.quackjs`)
 - **Red, Imágenes, Persistencia y Seguridad:** `okhttp:4.12.0`, `coil3:3.1.0` (`coil-compose`, `coil-network-okhttp`), `datastore-preferences:1.1.7`, `tink-android:1.17.0`
 - **Corrutinas / Serialización / Tests:** `kotlinx-coroutines-*:1.10.2`, `kotlinx-serialization-json:1.8.1`, `junit:4.13.2`
-- **Notas del setup:** La máquina local tiene JDK 25 y no tiene Android SDK ni `gradle` instalado; el wrapper se generó directamente desde `gradle-8.13-bin.zip` oficial y el build/test se ejecuta en GitHub Actions con Temurin JDK 17 (`ubuntu-latest`).
+- **Notas del setup:** La máquina local tiene JDK 25 y no tiene Android SDK ni `gradle` instalado; el wrapper se generó directamente desde `gradle-8.13-bin.zip` oficial y el build/test se ejecuta en GitHub Actions con Temurin JDK 17 (`ubuntu-latest`). Se fijó `compileSdk = 37` (manteniendo `targetSdk = 35` y `minSdk = 26`) con `android.suppressUnsupportedCompileSdk=37` en `gradle.properties` porque `media3:1.11.0` exige `compileSdk >= 36` e `innertubex:v0.14.0` / `quackjs-android:0.1.4` exigen `compileSdk >= 37`.
 
 ## Decisiones Arquitectónicas Tomadas (ADR)
 
