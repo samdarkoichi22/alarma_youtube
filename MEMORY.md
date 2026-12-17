@@ -14,7 +14,7 @@
 - **AGP:** `9.1.1` (soporte nativo para `compileSdk = 37` / `platforms;android-37.0` y Kotlin integrado)
 - **Kotlin:** `2.5.0` (`kotlin-compose`, `kotlin-serialization`; `kotlin-android` omitido por soporte integrado en AGP 9.x; alineado con `innertubex:v0.14.0` compilado con Kotlin 2.5.0)
 - **KSP:** `2.3.6`
-- **Hilt:** `2.59.2` + `androidx.hilt:hilt-navigation-compose:1.2.0`
+- **Hilt:** `2.61` + `androidx.hilt:hilt-navigation-compose:1.2.0` (con `kotlin-metadata-jvm` alineado a `2.5.0` en `app/build.gradle.kts`)
 - **Room:** `2.7.1`
 - **Compose BOM:** `2025.05.00` (compatible con `compileSdk = 35`; `2025.08.00`+ requiere `compileSdk = 36`)
 - **AndroidX Core / Activity / Lifecycle / Navigation:** `core-ktx:1.16.0`, `activity-compose:1.10.1`, `lifecycle-*:2.9.0`, `navigation-compose:2.9.0`
