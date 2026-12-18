@@ -174,9 +174,21 @@ class AndroidFallbackAudioController @Inject constructor(
             player.start()
             return player
         } catch (error: Throwable) {
-            runCatching { player.reset() }
-            runCatching { player.release() }
+            releasePlayerSafely(player)
             throw error
+        }
+    }
+
+    private fun releasePlayerSafely(player: MediaPlayer) {
+        try {
+            player.reset()
+        } catch (_: Throwable) {
+            // Ignore cleanup errors on failed/stopped MediaPlayer.
+        }
+        try {
+            player.release()
+        } catch (_: Throwable) {
+            // Ignore cleanup errors on failed/stopped MediaPlayer.
         }
     }
 
@@ -217,8 +229,7 @@ class AndroidFallbackAudioController @Inject constructor(
             }.onFailure { error ->
                 Log.w(TAG, "Error stopping fallback MediaPlayer", error)
             }
-            runCatching { player.reset() }
-            runCatching { player.release() }
+            releasePlayerSafely(player)
         }
         abandonAlarmAudioFocusLocked()
     }

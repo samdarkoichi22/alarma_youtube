@@ -83,8 +83,10 @@ class AlarmNotificationHelper @Inject constructor(
     }
 
     fun updateNotification(notification: Notification) {
-        runCatching {
+        try {
             notificationManager.notify(NOTIFICATION_ID, notification)
+        } catch (_: Exception) {
+            // Best-effort notification update.
         }
     }
 

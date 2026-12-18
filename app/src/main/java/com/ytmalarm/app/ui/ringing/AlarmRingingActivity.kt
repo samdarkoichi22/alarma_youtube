@@ -76,8 +76,10 @@ class AlarmRingingActivity : ComponentActivity() {
 
     private fun stopActiveAlarm() {
         val stopIntent = AlarmPlaybackService.createStopIntent(this)
-        runCatching {
+        try {
             startService(stopIntent)
+        } catch (_: Exception) {
+            // Service may already be stopped.
         }
         if (alarmPlaybackStateHolder.state.value is AlarmRingingState.Idle) {
             finishAndRemoveTask()

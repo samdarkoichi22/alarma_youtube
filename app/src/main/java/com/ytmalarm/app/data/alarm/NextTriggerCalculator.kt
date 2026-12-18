@@ -13,8 +13,9 @@ import javax.inject.Inject
  * recurring weekday bitmasks across month/year boundaries and DST changes.
  */
 class NextTriggerCalculator @Inject constructor(
-    private val clock: Clock = Clock.systemDefaultZone(),
+    private val clock: Clock,
 ) {
+    constructor() : this(Clock.systemDefaultZone())
 
     fun calculateNextTrigger(
         alarm: AlarmEntity,

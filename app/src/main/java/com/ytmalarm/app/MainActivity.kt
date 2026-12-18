@@ -118,16 +118,22 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun stopRingingAlarm() {
-        runCatching {
+        try {
             startService(AlarmPlaybackService.createStopIntent(this))
+        } catch (_: Exception) {
+            // Service may already be stopped.
         }
     }
 
     private fun startSettingsSafely(intent: Intent) {
-        runCatching {
+        try {
             startActivity(intent)
-        }.onFailure {
-            runCatching { startActivity(buildAppDetailsIntent()) }
+        } catch (_: Exception) {
+            try {
+                startActivity(buildAppDetailsIntent())
+            } catch (_: Exception) {
+                // No settings handler available on device.
+            }
         }
     }
 
