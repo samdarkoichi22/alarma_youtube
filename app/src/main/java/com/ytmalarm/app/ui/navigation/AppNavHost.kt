@@ -8,6 +8,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.ytmalarm.app.ui.alarms.AlarmEditorScreen
+import com.ytmalarm.app.ui.alarms.AlarmsScreen
+import com.ytmalarm.app.ui.settings.SettingsScreen
 import com.ytmalarm.app.ui.ytm.YtmAccountScreen
 import com.ytmalarm.app.ui.ytm.YtmAccountViewModel
 import com.ytmalarm.app.ui.ytm.YtmLoginWebViewScreen
@@ -15,7 +18,10 @@ import kotlinx.serialization.Serializable
 
 /** Rutas type-safe (Navigation Compose 2.9). */
 @Serializable
-data object HomeRoute
+data object AlarmsRoute
+
+@Serializable
+data class AlarmEditorRoute(val alarmId: Long? = null)
 
 @Serializable
 data object YtmAccountRoute
@@ -23,19 +29,44 @@ data object YtmAccountRoute
 @Serializable
 data object YtmLoginRoute
 
+@Serializable
+data object SettingsRoute
+
 @Composable
 fun AppNavHost(
-    homeContent: @Composable (onOpenYtmAccount: () -> Unit) -> Unit,
+    onOpenRingingScreen: () -> Unit,
+    onStopRingingAlarm: () -> Unit,
+    onStartAlarmPreview: (
+        label: String,
+        playlistId: String?,
+        playlistTitle: String?,
+        shufflePlaylist: Boolean,
+    ) -> Unit,
+    onStartOfflineFallbackTest: () -> Unit,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
 ) {
     NavHost(
         navController = navController,
-        startDestination = HomeRoute,
+        startDestination = AlarmsRoute,
         modifier = modifier,
     ) {
-        composable<HomeRoute> {
-            homeContent { navController.navigate(YtmAccountRoute) }
+        composable<AlarmsRoute> {
+            AlarmsScreen(
+                onCreateAlarm = { navController.navigate(AlarmEditorRoute(alarmId = null)) },
+                onEditAlarm = { alarmId -> navController.navigate(AlarmEditorRoute(alarmId = alarmId)) },
+                onOpenYtmAccount = { navController.navigate(YtmAccountRoute) },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
+                onOpenRingingScreen = onOpenRingingScreen,
+                onStopRingingAlarm = onStopRingingAlarm,
+            )
+        }
+        composable<AlarmEditorRoute> {
+            AlarmEditorScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onSaved = { navController.popBackStack() },
+                onTestAlarmPreview = onStartAlarmPreview,
+            )
         }
         composable<YtmAccountRoute> {
             YtmAccountScreen(
@@ -53,6 +84,12 @@ fun AppNavHost(
             YtmLoginWebViewScreen(
                 onCookiesCaptured = accountViewModel::onLoginCookiesCaptured,
                 onNavigateBack = { navController.popBackStack() },
+            )
+        }
+        composable<SettingsRoute> {
+            SettingsScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onTestOfflineFallback = onStartOfflineFallbackTest,
             )
         }
     }

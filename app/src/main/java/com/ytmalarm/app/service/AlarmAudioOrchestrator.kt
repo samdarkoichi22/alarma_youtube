@@ -25,6 +25,7 @@ data class AlarmPlaybackRequest(
     val playlistId: String?,
     val playlistTitle: String?,
     val shufflePlaylist: Boolean,
+    val forceOfflineFallback: Boolean = false,
 )
 
 /**
@@ -64,6 +65,11 @@ class AlarmAudioOrchestrator @Inject constructor(
     ) {
         currentVolume = 1f
         streamPlayer.setVolume(1f)
+
+        if (request.forceOfflineFallback) {
+            activateFallback(FallbackReason.NO_NETWORK, onModeChanged)
+            return
+        }
 
         val playlistId = request.playlistId?.takeIf { it.isNotBlank() }
         if (playlistId == null) {

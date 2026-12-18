@@ -87,6 +87,9 @@ class AlarmPlaybackService : Service() {
                 val alarmId = intent.getLongExtra(EXTRA_ALARM_ID, NO_ALARM_ID)
                 handleStartAlarm(alarmId)
             }
+            ACTION_START_PREVIEW -> {
+                handleStartPreview(intent)
+            }
             ACTION_STOP_ALARM -> {
                 handleStopAlarm(startId)
             }
@@ -172,6 +175,147 @@ class AlarmPlaybackService : Service() {
                 skipChannel = skipChannel,
             )
         }
+    }
+
+    private fun handleStartPreview(intent: Intent) {
+        val label = intent.getStringExtra(EXTRA_PREVIEW_LABEL).orEmpty()
+        val playlistId = intent.getStringExtra(EXTRA_PREVIEW_PLAYLIST_ID)?.takeIf { it.isNotBlank() }
+        val playlistTitle = intent.getStringExtra(EXTRA_PREVIEW_PLAYLIST_TITLE)?.takeIf { it.isNotBlank() }
+        val shufflePlaylist = intent.getBooleanExtra(EXTRA_PREVIEW_SHUFFLE, true)
+        val durationSeconds = intent.getIntExtra(
+            EXTRA_PREVIEW_DURATION_SECONDS,
+            DEFAULT_PREVIEW_DURATION_SECONDS,
+        ).coerceIn(1, 120)
+        val forceOfflineFallback = intent.getBooleanExtra(EXTRA_PREVIEW_FORCE_OFFLINE, false)
+
+        val previousJob = activeSessionJob
+        val replacedAlarmId = if (previousJob?.isActive == true) activeAlarmId else NO_ALARM_ID
+        previousJob?.cancel()
+        activeSessionJob = null
+        activeSkipChannel?.close()
+        alarmAudioOrchestrator.stop()
+
+        val skipChannel = Channel<Unit>(Channel.CONFLATED)
+        activeSkipChannel = skipChannel
+
+        val initialMode = when {
+            forceOfflineFallback -> RingingPlaybackMode.Fallback(FallbackReason.NO_NETWORK)
+            playlistId == null -> RingingPlaybackMode.Fallback(FallbackReason.SYSTEM_TONE_CONFIGURED)
+            else -> RingingPlaybackMode.LoadingPlaylist
+        }
+        val durationMillis = durationSeconds * 1_000L
+        val sessionId = stateHolder.startSession(
+            alarmId = NO_ALARM_ID,
+            label = label,
+            durationMinutes = AlarmEntity.MIN_DURATION_MINUTES,
+            playbackMode = initialMode,
+            playlistTitle = playlistTitle,
+            totalDurationMillisOverride = durationMillis,
+        )
+        activeSessionId = sessionId
+        activeAlarmId = NO_ALARM_ID
+
+        val initialNotification = notificationHelper.buildAlarmNotification(
+            alarmId = NO_ALARM_ID,
+            label = label,
+            durationMinutes = AlarmEntity.MIN_DURATION_MINUTES,
+            isFadingOut = false,
+            contentTextOverride = if (initialMode is RingingPlaybackMode.LoadingPlaylist) {
+                getString(R.string.alarm_notification_loading_text)
+            } else {
+                null
+            },
+        )
+        enterForeground(initialNotification)
+
+        AlarmWakeLockHolder.acquireServiceWakeLock(this, AlarmEntity.MIN_DURATION_MINUTES)
+        AlarmWakeLockHolder.releaseReceiverWakeLock()
+
+        if (replacedAlarmId != NO_ALARM_ID) {
+            serviceScope.launch {
+                finalizeAlarmRecordSafely(replacedAlarmId)
+            }
+        }
+
+        val request = AlarmPlaybackRequest(
+            playlistId = playlistId,
+            playlistTitle = playlistTitle,
+            shufflePlaylist = shufflePlaylist,
+            forceOfflineFallback = forceOfflineFallback,
+        )
+
+        activeSessionJob = serviceScope.launch {
+            previousJob?.join()
+            runPreviewSession(
+                sessionId = sessionId,
+                label = label,
+                durationMillis = durationMillis,
+                request = request,
+                skipChannel = skipChannel,
+            )
+        }
+    }
+
+    private suspend fun runPreviewSession(
+        sessionId: Long,
+        label: String,
+        durationMillis: Long,
+        request: AlarmPlaybackRequest,
+        skipChannel: Channel<Unit>,
+    ) {
+        if (activeSessionId != sessionId) {
+            return
+        }
+
+        coroutineScope {
+            val playbackJob = launch {
+                alarmAudioOrchestrator.runPlayback(
+                    request = request,
+                    skipRequests = skipChannel,
+                    onModeChanged = { mode ->
+                        if (activeSessionId == sessionId) {
+                            stateHolder.updatePlaybackMode(sessionId, mode)
+                            updateNotificationForMode(
+                                alarmId = NO_ALARM_ID,
+                                label = label,
+                                durationMinutes = AlarmEntity.MIN_DURATION_MINUTES,
+                                mode = mode,
+                            )
+                        }
+                    },
+                )
+            }
+
+            try {
+                alarmAutoStopRunner.runCountdownAndFadeOutMillis(
+                    durationMillis = durationMillis,
+                    onRemainingChanged = { remainingMs ->
+                        stateHolder.updateRemaining(sessionId, remainingMs)
+                    },
+                    onFadeOutStarted = {
+                        stateHolder.markFadingOut(sessionId)
+                        notificationHelper.updateNotification(
+                            notificationHelper.buildAlarmNotification(
+                                alarmId = NO_ALARM_ID,
+                                label = label,
+                                durationMinutes = AlarmEntity.MIN_DURATION_MINUTES,
+                                isFadingOut = true,
+                            ),
+                        )
+                    },
+                    onVolumeChanged = { volume ->
+                        alarmAudioOrchestrator.setVolume(volume)
+                    },
+                )
+            } finally {
+                playbackJob.cancel()
+                if (activeSessionId == sessionId || activeSessionId == NO_SESSION_ID) {
+                    alarmAudioOrchestrator.stop()
+                }
+            }
+        }
+
+        completeAndShutdown(sessionId = sessionId, alarmId = NO_ALARM_ID)
     }
 
     private suspend fun runAlarmSession(
@@ -435,15 +579,51 @@ class AlarmPlaybackService : Service() {
         const val NO_ALARM_ID = -1L
 
         const val ACTION_START_ALARM = "com.ytmalarm.app.service.action.START_ALARM"
+        const val ACTION_START_PREVIEW = "com.ytmalarm.app.service.action.START_PREVIEW"
         const val ACTION_STOP_ALARM = "com.ytmalarm.app.service.action.STOP_ALARM"
         const val ACTION_SKIP_NEXT = "com.ytmalarm.app.service.action.SKIP_NEXT"
         const val EXTRA_ALARM_ID = AndroidAlarmScheduler.EXTRA_ALARM_ID
+        const val EXTRA_PREVIEW_LABEL = "extra_preview_label"
+        const val EXTRA_PREVIEW_PLAYLIST_ID = "extra_preview_playlist_id"
+        const val EXTRA_PREVIEW_PLAYLIST_TITLE = "extra_preview_playlist_title"
+        const val EXTRA_PREVIEW_SHUFFLE = "extra_preview_shuffle"
+        const val EXTRA_PREVIEW_DURATION_SECONDS = "extra_preview_duration_seconds"
+        const val EXTRA_PREVIEW_FORCE_OFFLINE = "extra_preview_force_offline"
+        const val DEFAULT_PREVIEW_DURATION_SECONDS = 15
 
         fun createStartIntent(context: Context, alarmId: Long): Intent =
             Intent(context, AlarmPlaybackService::class.java).apply {
                 action = ACTION_START_ALARM
                 putExtra(EXTRA_ALARM_ID, alarmId)
             }
+
+        fun createPreviewIntent(
+            context: Context,
+            label: String,
+            playlistId: String?,
+            playlistTitle: String?,
+            shufflePlaylist: Boolean,
+            durationSeconds: Int = DEFAULT_PREVIEW_DURATION_SECONDS,
+        ): Intent = Intent(context, AlarmPlaybackService::class.java).apply {
+            action = ACTION_START_PREVIEW
+            putExtra(EXTRA_PREVIEW_LABEL, label)
+            putExtra(EXTRA_PREVIEW_PLAYLIST_ID, playlistId)
+            putExtra(EXTRA_PREVIEW_PLAYLIST_TITLE, playlistTitle)
+            putExtra(EXTRA_PREVIEW_SHUFFLE, shufflePlaylist)
+            putExtra(EXTRA_PREVIEW_DURATION_SECONDS, durationSeconds)
+            putExtra(EXTRA_PREVIEW_FORCE_OFFLINE, false)
+        }
+
+        fun createOfflineFallbackTestIntent(
+            context: Context,
+            label: String,
+            durationSeconds: Int = DEFAULT_PREVIEW_DURATION_SECONDS,
+        ): Intent = Intent(context, AlarmPlaybackService::class.java).apply {
+            action = ACTION_START_PREVIEW
+            putExtra(EXTRA_PREVIEW_LABEL, label)
+            putExtra(EXTRA_PREVIEW_DURATION_SECONDS, durationSeconds)
+            putExtra(EXTRA_PREVIEW_FORCE_OFFLINE, true)
+        }
 
         fun createStopIntent(context: Context): Intent =
             Intent(context, AlarmPlaybackService::class.java).apply {

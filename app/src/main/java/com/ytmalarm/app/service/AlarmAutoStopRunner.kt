@@ -27,7 +27,21 @@ class AlarmAutoStopRunner @Inject constructor(
             AlarmEntity.MIN_DURATION_MINUTES,
             AlarmEntity.MAX_DURATION_MINUTES,
         )
-        val totalDurationMs = safeMinutes * 60_000L
+        runCountdownAndFadeOutMillis(
+            durationMillis = safeMinutes * 60_000L,
+            onRemainingChanged = onRemainingChanged,
+            onFadeOutStarted = onFadeOutStarted,
+            onVolumeChanged = onVolumeChanged,
+        )
+    }
+
+    suspend fun runCountdownAndFadeOutMillis(
+        durationMillis: Long,
+        onRemainingChanged: (remainingMillis: Long) -> Unit,
+        onFadeOutStarted: () -> Unit,
+        onVolumeChanged: (volume: Float) -> Unit,
+    ) {
+        val totalDurationMs = durationMillis.coerceAtLeast(MIN_DURATION_MS)
         val endElapsedMs = elapsedClock.elapsedRealtimeMillis() + totalDurationMs
 
         while (true) {
@@ -54,6 +68,7 @@ class AlarmAutoStopRunner @Inject constructor(
     }
 
     companion object {
+        const val MIN_DURATION_MS = 1_000L
         const val FADE_OUT_DURATION_MS = 2_000L
         const val COUNTDOWN_TICK_MS = 250L
         const val FADE_OUT_STEP_MS = 50L

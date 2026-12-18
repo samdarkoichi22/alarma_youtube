@@ -10,6 +10,8 @@ import com.ytmalarm.app.service.ExoPlayerAlarmStreamPlayer
 import com.ytmalarm.app.service.FallbackAudioController
 import com.ytmalarm.app.service.SystemElapsedRealtimeClock
 import com.ytmalarm.app.service.TrackShuffler
+import com.ytmalarm.app.ui.settings.AlarmPermissionsChecker
+import com.ytmalarm.app.ui.settings.AndroidAlarmPermissionsChecker
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -40,6 +42,12 @@ abstract class ServiceModule {
     abstract fun bindElapsedRealtimeClock(
         impl: SystemElapsedRealtimeClock,
     ): ElapsedRealtimeClock
+
+    @Binds
+    @Singleton
+    abstract fun bindAlarmPermissionsChecker(
+        impl: AndroidAlarmPermissionsChecker,
+    ): AlarmPermissionsChecker
 
     companion object {
         @Provides

@@ -1,5 +1,6 @@
 package com.ytmalarm.app.service
 
+import androidx.compose.runtime.Immutable
 import com.ytmalarm.app.core.database.entity.AlarmEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,6 +27,7 @@ enum class FallbackReason {
 }
 
 /** Current audio source state for a ringing alarm session. */
+@Immutable
 sealed interface RingingPlaybackMode {
     /** Resolving playlist tracks / audio stream within the 8-second watchdog window. */
     data object LoadingPlaylist : RingingPlaybackMode
@@ -49,6 +51,7 @@ sealed interface RingingPlaybackMode {
  * UI state exposed as `StateFlow<RingingUiState>` from [AlarmPlaybackService]
  * (via [AlarmPlaybackStateHolder]) to [com.ytmalarm.app.ui.ringing.AlarmRingingActivity].
  */
+@Immutable
 sealed interface RingingUiState {
     data object Idle : RingingUiState
 
@@ -109,12 +112,13 @@ class AlarmPlaybackStateHolder @Inject constructor() {
         durationMinutes: Int,
         playbackMode: RingingPlaybackMode = RingingPlaybackMode.LoadingPlaylist,
         playlistTitle: String? = null,
+        totalDurationMillisOverride: Long? = null,
     ): Long {
         val safeMinutes = durationMinutes.coerceIn(
             AlarmEntity.MIN_DURATION_MINUTES,
             AlarmEntity.MAX_DURATION_MINUTES,
         )
-        val totalMs = safeMinutes * 60_000L
+        val totalMs = (totalDurationMillisOverride ?: (safeMinutes * 60_000L)).coerceAtLeast(1_000L)
         val sessionId = sessionIdGenerator.incrementAndGet()
         _state.value = RingingUiState.Active(
             sessionId = sessionId,

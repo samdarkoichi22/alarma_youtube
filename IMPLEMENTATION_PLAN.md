@@ -96,10 +96,10 @@
 
 **Objetivo:** Pulir todas las pantallas de `DESIGN.md`, validar permisos en Android 12–15 y generar el APK firmado listo para uso diario.
 
-- [ ] **5.1** Completar `AlarmsScreen`, `AlarmEditorScreen` (incluyendo "Probar alarma 15 seg") y `SettingsScreen` (diagnóstico interactivo de permisos y optimización de batería).
-- [ ] **5.2** Revisar toda la UI en Compose aplicando las skills `compose-state-and-effects`, `compose-component-design` y `modern-jetpack-compose` (estados estables, accesibilidad, modo oscuro).
-- [ ] **5.3** Configurar firma de `release` APK en `app/build.gradle.kts` usando variables de entorno / GitHub Secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) con R8/ProGuard conservando reglas de Room, Hilt, Media3 e InnerTubeX.
-- [ ] **5.4** Agregar job `build-release` en `.github/workflows/build-apk.yml` (o crear workflow de Release por tag `v*.*.*`).
+- [x] **5.1** Completar `AlarmsScreen`, `AlarmEditorScreen` (incluyendo "Probar alarma 15 seg") y `SettingsScreen` (diagnóstico interactivo de permisos y optimización de batería).
+- [x] **5.2** Revisar toda la UI en Compose aplicando las skills `compose-state-and-effects`, `compose-component-design` y `modern-jetpack-compose` (estados estables, accesibilidad, modo oscuro).
+- [x] **5.3** Configurar firma de `release` APK en `app/build.gradle.kts` usando variables de entorno / GitHub Secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) con R8/ProGuard conservando reglas de Room, Hilt, Media3 e InnerTubeX.
+- [x] **5.4** Agregar job `build-release` en `.github/workflows/build-apk.yml` (o crear workflow de Release por tag `v*.*.*`).
 - [ ] **5.5** Checklist de validación física en tu celular:
   - [ ] Alarma con Wi-Fi: suena playlist de YouTube Music con pantalla bloqueada.
   - [ ] Alarma en Modo Avión: suena tono predeterminado del teléfono en menos de 2 s.

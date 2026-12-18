@@ -746,6 +746,30 @@ class AlarmAudioOrchestratorTest {
         assertEquals(0.35f, fallback.lastVolume, 0.001f)
     }
 
+    @Test
+    fun forceOfflineFallback_ignoresInternetAndPlaylistAndStartsFallbackImmediately() = runTest {
+        val network = FakeNetworkMonitor(hasInternet = true)
+        val repository = FakeMusicSourceRepository(tracksResult = { listOf(track1) })
+        val streamPlayer = FakeAlarmStreamPlayer()
+        val fallback = FakeFallbackAudioController()
+        val orchestrator = createOrchestrator(network, repository, streamPlayer, fallback)
+        val modes = mutableListOf<RingingPlaybackMode>()
+
+        orchestrator.runPlayback(
+            request = AlarmPlaybackRequest(
+                playlistId = "PL_MORNING",
+                playlistTitle = "Mañanas Chill",
+                shufflePlaylist = true,
+                forceOfflineFallback = true,
+            ),
+            onModeChanged = { modes.add(it) },
+        )
+
+        assertEquals(0, repository.getPlaylistTracksCalls)
+        assertEquals(1, fallback.startCount)
+        assertEquals(listOf(RingingPlaybackMode.Fallback(FallbackReason.NO_NETWORK)), modes)
+    }
+
     private fun TestScope.createOrchestrator(
         network: NetworkMonitor,
         repository: MusicSourceRepository,

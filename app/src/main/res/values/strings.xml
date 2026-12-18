@@ -28,26 +28,87 @@
     <string name="ringing_alarm_icon_description">Alarma activa</string>
     <string name="ringing_track_artwork_description">Carátula de %1$s</string>
 
-    <!-- Phase 2 temporary test screen -->
-    <string name="phase2_title">YTMAlarm</string>
-    <string name="phase2_subtitle">Validación Fase 2 — Motor de alarma y tono fallback</string>
-    <string name="phase2_permissions_header">Permisos críticos para prueba real</string>
-    <string name="phase2_permission_notifications">Notificaciones</string>
-    <string name="phase2_permission_exact_alarm">Alarmas exactas</string>
-    <string name="phase2_permission_full_screen">Pantalla bloqueada</string>
-    <string name="phase2_permission_ok">Listo</string>
-    <string name="phase2_permission_grant">Activar</string>
-    <string name="phase2_test_button">Probar alarma en 15 seg</string>
-    <string name="phase2_cancel_test_button">Cancelar alarma de prueba</string>
-    <string name="phase2_test_alarm_label">Alarma de prueba (1 min)</string>
-    <string name="phase2_test_hint">Programa una alarma real de 1 minuto con setAlarmClock(). Bloquea la pantalla tras pulsar para validar el disparo.</string>
-    <string name="phase2_ringing_banner_title">Alarma sonando ahora</string>
-    <string name="phase2_open_ringing_button">Abrir pantalla</string>
-    <string name="phase3_open_account_button">Cuenta de YouTube Music</string>
-
     <!-- Common -->
     <string name="common_back">Volver</string>
     <string name="common_cancel">Cancelar</string>
+
+    <!-- Alarms list screen -->
+    <string name="alarms_next_none">Sin alarmas activas</string>
+    <string name="alarms_next_less_than_minute">Próxima alarma en menos de 1 min</string>
+    <string name="alarms_next_minutes">Próxima alarma en %1$d min</string>
+    <string name="alarms_next_hours_minutes">Próxima alarma en %1$d h %2$d min</string>
+    <string name="alarms_next_days_hours">Próxima alarma en %1$d d %2$d h</string>
+    <string name="alarms_ytm_connected_description">Cuenta de YouTube Music conectada</string>
+    <string name="alarms_ytm_disconnected_description">Vincular cuenta de YouTube Music</string>
+    <string name="alarms_settings_description">Diagnóstico y permisos</string>
+    <string name="alarms_create_fab_description">Crear nueva alarma</string>
+    <string name="alarms_ringing_banner_title">Alarma sonando ahora</string>
+    <string name="alarms_ringing_open_button">Abrir pantalla</string>
+    <string name="alarms_permissions_banner_text">Faltan %1$d permisos para asegurar el disparo de alarmas</string>
+    <string name="alarms_permissions_configure">Configurar</string>
+    <string name="alarms_delete_description">Eliminar alarma</string>
+    <string name="alarms_deleted_snackbar">Alarma eliminada</string>
+    <string name="alarms_undo_action">Deshacer</string>
+    <string name="alarms_chip_once">Solo hoy</string>
+    <string name="alarms_chip_duration">%1$d min</string>
+    <string name="alarms_chip_system_tone">Tono del sistema</string>
+    <string name="alarms_empty_title">Aún no tienes alarmas</string>
+    <string name="alarms_empty_body">Crea una alarma con tu playlist de YouTube Music o con el tono predeterminado del teléfono.</string>
+    <string name="alarms_empty_cta">Nueva alarma</string>
+
+    <!-- Alarm editor screen -->
+    <string name="editor_title_new">Nueva alarma</string>
+    <string name="editor_title_edit">Editar alarma</string>
+    <string name="editor_save">Guardar</string>
+    <string name="editor_save_error">No se pudo guardar la alarma. Inténtalo de nuevo.</string>
+    <string name="editor_recurrence_title">Recurrencia</string>
+    <string name="editor_mode_once">Solo hoy</string>
+    <string name="editor_mode_repeat">Repetir días</string>
+    <string name="editor_next_trigger_today">Sonará hoy a las %1$s</string>
+    <string name="editor_next_trigger_tomorrow">Sonará mañana a las %1$s</string>
+    <string name="editor_next_trigger_weekday">Sonará el %1$s a las %2$s</string>
+    <string name="editor_duration_title">Duración (auto-apagado)</string>
+    <string name="editor_duration_preset">%1$d min</string>
+    <string name="editor_duration_custom">Personalizado</string>
+    <string name="editor_duration_hint">Se detendrá sola al cumplirse este tiempo.</string>
+    <string name="editor_music_title">Playlist de YouTube Music</string>
+    <string name="editor_system_tone_selected">Tono predeterminado del teléfono</string>
+    <string name="editor_tap_to_choose_playlist">Toca para elegir una playlist de tu cuenta</string>
+    <string name="editor_tap_to_change_playlist">Toca para cambiar de playlist</string>
+    <string name="editor_shuffle_label">Reproducción aleatoria (Shuffle)</string>
+    <string name="editor_use_system_tone_button">Usar tono predeterminado del teléfono</string>
+    <string name="editor_offline_fallback_hint">Si no hay internet al sonar, usará automáticamente tu tono predeterminado.</string>
+    <string name="editor_label_title">Etiqueta (opcional)</string>
+    <string name="editor_label_hint">Ej. Universidad, Gym, Entrenar</string>
+    <string name="editor_test_alarm_button">Probar alarma (15 seg)</string>
+    <string name="editor_test_alarm_default_label">Prueba de alarma (15 seg)</string>
+
+    <!-- Weekdays -->
+    <string name="day_monday">Lunes</string>
+    <string name="day_tuesday">Martes</string>
+    <string name="day_wednesday">Miércoles</string>
+    <string name="day_thursday">Jueves</string>
+    <string name="day_friday">Viernes</string>
+    <string name="day_saturday">Sábado</string>
+    <string name="day_sunday">Domingo</string>
+
+    <!-- Settings / Diagnostics screen -->
+    <string name="settings_title">Diagnóstico y permisos</string>
+    <string name="settings_permissions_header">Estado en vivo del sistema</string>
+    <string name="settings_permission_notifications">Notificaciones</string>
+    <string name="settings_permission_notifications_desc">Necesario para mostrar la alarma activa y los controles en pantalla bloqueada.</string>
+    <string name="settings_permission_exact_alarm">Alarmas exactas</string>
+    <string name="settings_permission_exact_alarm_desc">Permite disparar la alarma a la hora exacta con setAlarmClock().</string>
+    <string name="settings_permission_full_screen">Mostrar sobre pantalla bloqueada</string>
+    <string name="settings_permission_full_screen_desc">Enciende la pantalla y muestra el botón Detener al despertar.</string>
+    <string name="settings_permission_battery">Ignorar optimización de batería</string>
+    <string name="settings_permission_battery_desc">Evita que Android o capas como Xiaomi/MIUI, Samsung u Oppo detengan la app de madrugada.</string>
+    <string name="settings_permission_ok">Listo</string>
+    <string name="settings_permission_fix">Activar</string>
+    <string name="settings_fallback_test_title">Prueba de respaldo offline</string>
+    <string name="settings_fallback_test_desc">Simula una alarma sin conexión durante 15 segundos para confirmar que suena el tono predeterminado del teléfono.</string>
+    <string name="settings_fallback_test_button">Probar fallback offline</string>
+    <string name="settings_fallback_test_label">Prueba fallback offline (15 seg)</string>
 
     <!-- YouTube Music: login -->
     <string name="ytm_login_title">Iniciar sesión</string>
