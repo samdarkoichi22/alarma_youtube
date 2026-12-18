@@ -8,7 +8,7 @@
 - **Último build APK exitoso:** Pendiente de ejecución en GitHub Actions (sin Android SDK local).
 - **Versión actual:** `0.1.0-alpha` (`versionCode = 1`).
 
-## Versiones Fijadas (Fase 0 — `compileSdk = 37`, `targetSdk = 35`, `minSdk = 26`, JVM 17)
+## Versiones Fijadas (Fase 0/3 — `compileSdk = 37`, `targetSdk = 35`, `minSdk = 26`, JVM 21)
 
 - **Gradle:** `9.3.1` (`-bin.zip`, `distributionSha256Sum = b266d5ff6b90eada6dc3b20cb090e3731302e553a27c5d3e4df1f0d76beaff06`, wrapper JAR SHA-256 `b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13`)
 - **AGP:** `9.1.1` (soporte nativo para `compileSdk = 37` / `platforms;android-37.0` y Kotlin integrado)
@@ -22,7 +22,7 @@
 - **InnerTubeX:** `com.github.MetrolistGroup.innertubex:innertubex:v0.14.0` (JitPack, filtro de contenido incluyendo `com.github.MetrolistGroup.innertubex` y `com.github.MetrolistGroup.quackjs`) + Ktor `3.6.2` (`ktor-client-okhttp`, `ktor-client-content-negotiation`, `ktor-serialization-kotlinx-json`, y `ktor-client-mock` en tests)
 - **Red, Imágenes, Persistencia y Seguridad:** `okhttp:4.12.0`, `coil3:3.1.0` (`coil-compose`, `coil-network-okhttp`), `datastore-preferences:1.1.7`, `tink-android:1.17.0`
 - **Corrutinas / Serialización / Tests:** `kotlinx-coroutines-*:1.10.2`, `kotlinx-serialization-json:1.8.1`, `junit:4.13.2`
-- **Notas del setup:** La máquina local tiene JDK 25 y no tiene Android SDK ni `gradle` instalado; el wrapper se generó directamente desde `gradle-9.3.1-bin.zip` oficial y el build/test se ejecuta en GitHub Actions con Temurin JDK 17 (`ubuntu-latest`). Se fijó `compileSdk = 37` (manteniendo `targetSdk = 35` y `minSdk = 26`) con AGP `9.1.1` + Gradle `9.3.1` porque `media3:1.11.0` exige `compileSdk >= 36` e `innertubex:v0.14.0` / `quackjs-android:0.1.4` exigen `compileSdk >= 37`. El workflow `.github/workflows/build-apk.yml` instala `platforms;android-37.0` vía `sdkmanager`.
+- **Notas del setup:** La máquina local tiene JDK 25 y no tiene Android SDK ni `gradle` instalado; el wrapper se generó directamente desde `gradle-9.3.1-bin.zip` oficial y el build/test se ejecuta en GitHub Actions con Temurin JDK 21 (`ubuntu-latest`). Se fijó `compileSdk = 37` (manteniendo `targetSdk = 35` y `minSdk = 26`) con AGP `9.1.1` + Gradle `9.3.1` y `jvmToolchain(21)` / Java 21 porque `media3:1.11.0` exige `compileSdk >= 36`, e `innertubex:v0.14.0` / `quackjs-android:0.1.4` exigen `compileSdk >= 37` y están compilados con JVM 21 (bytecode versión 65.0). El workflow `.github/workflows/build-apk.yml` instala `platforms;android-37.0` vía `sdkmanager`.
 
 ## Decisiones Arquitectónicas Tomadas (ADR)
 

@@ -186,7 +186,6 @@ private fun configureWebView(webView: WebView) {
         javaScriptCanOpenWindowsAutomatically = false
         setSupportMultipleWindows(false)
         mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-        saveFormData = false
     }
     CookieManager.getInstance().apply {
         setAcceptCookie(true)
