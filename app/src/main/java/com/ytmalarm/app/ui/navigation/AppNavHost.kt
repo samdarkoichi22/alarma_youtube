@@ -21,7 +21,11 @@ import kotlinx.serialization.Serializable
 data object AlarmsRoute
 
 @Serializable
-data class AlarmEditorRoute(val alarmId: Long? = null)
+data class AlarmEditorRoute(val alarmId: Long = NO_ALARM_ID) {
+    companion object {
+        const val NO_ALARM_ID = -1L
+    }
+}
 
 @Serializable
 data object YtmAccountRoute
@@ -53,7 +57,7 @@ fun AppNavHost(
     ) {
         composable<AlarmsRoute> {
             AlarmsScreen(
-                onCreateAlarm = { navController.navigate(AlarmEditorRoute(alarmId = null)) },
+                onCreateAlarm = { navController.navigate(AlarmEditorRoute()) },
                 onEditAlarm = { alarmId -> navController.navigate(AlarmEditorRoute(alarmId = alarmId)) },
                 onOpenYtmAccount = { navController.navigate(YtmAccountRoute) },
                 onOpenSettings = { navController.navigate(SettingsRoute) },

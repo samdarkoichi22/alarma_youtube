@@ -58,7 +58,7 @@ class AlarmEditorViewModel @Inject constructor(
     private val clock: Clock,
 ) : ViewModel() {
 
-    private val routeAlarmId: Long? = savedStateHandle.toRoute<AlarmEditorRoute>().alarmId
+    private val routeAlarmId: Long? = extractAlarmId(savedStateHandle)
 
     private val _uiState = MutableStateFlow(
         AlarmEditorUiState(
@@ -264,5 +264,14 @@ class AlarmEditorViewModel @Inject constructor(
             DayOfWeek.THURSDAY,
             DayOfWeek.FRIDAY,
         )
+
+        private fun extractAlarmId(savedStateHandle: SavedStateHandle): Long? {
+            val rawId = try {
+                savedStateHandle.toRoute<AlarmEditorRoute>().alarmId
+            } catch (_: RuntimeException) {
+                savedStateHandle.get<Long>("alarmId") ?: AlarmEditorRoute.NO_ALARM_ID
+            }
+            return rawId.takeIf { it > 0L }
+        }
     }
 }
