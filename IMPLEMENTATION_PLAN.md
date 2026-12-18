@@ -80,14 +80,14 @@
 
 **Objetivo:** Conectar el motor de YouTube Music con `AlarmPlaybackService` y ExoPlayer, garantizando el fallback automático cuando no hay internet o algo falla.
 
-- [ ] **4.1** Integrar `ExoPlayer` (Media3) dentro de `AlarmPlaybackService` con `AudioAttributes.USAGE_ALARM` y `handleAudioBecomingNoisy = false` (una alarma no debe pausarse si se desconectan audífonos).
-- [ ] **4.2** Implementar `AlarmAudioOrchestrator` con **Watchdog de 8 segundos**:
+- [x] **4.1** Integrar `ExoPlayer` (Media3) dentro de `AlarmPlaybackService` con `AudioAttributes.USAGE_ALARM` y `handleAudioBecomingNoisy = false` (una alarma no debe pausarse si se desconectan audífonos).
+- [x] **4.2** Implementar `AlarmAudioOrchestrator` con **Watchdog de 8 segundos**:
   1. Verifica `NetworkMonitor.hasValidatedInternet()`. Si es `false` -> dispara `FallbackAudioController` inmediatamente (0 s de espera).
   2. Si hay internet y la alarma tiene `playlistId`: inicia timeout estricto de 8 s para obtener pistas (barajar si `shufflePlaylist == true`), resolver el primer stream y llevar ExoPlayer a `STATE_READY`.
   3. Si ocurre cualquier error o vence el timeout de 8 s -> cancela streaming y dispara `FallbackAudioController` de inmediato.
   4. Mientras reproduce una playlist, encadena automáticamente la siguiente canción al terminar cada pista hasta cumplir `durationMinutes` (si falla el stream de la siguiente pista en mitad de la alarma, intenta la siguiente o cae a fallback sin quedarse en silencio).
-- [ ] **4.3** Exponer `StateFlow<RingingUiState>` desde el servicio hacia `AlarmRingingActivity` (canción actual, artista, carátula, tiempo restante, indicador de modo fallback, botón "Siguiente canción").
-- [ ] **4.4** Escribir tests unitarios del `AlarmAudioOrchestrator` simulando: red OK, sin red, timeout mayor a 8 s, cookie expirada y playlist vacía.
+- [x] **4.3** Exponer `StateFlow<RingingUiState>` desde el servicio hacia `AlarmRingingActivity` (canción actual, artista, carátula, tiempo restante, indicador de modo fallback, botón "Siguiente canción").
+- [x] **4.4** Escribir tests unitarios del `AlarmAudioOrchestrator` simulando: red OK, sin red, timeout mayor a 8 s, cookie expirada y playlist vacía.
 - **Criterio de salida:** La alarma reproduce tu playlist de YouTube Music dentro de la propia app; al activar modo avión y disparar la alarma, suena al instante el tono predeterminado del teléfono.
 
 ---

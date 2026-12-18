@@ -7,7 +7,7 @@ import com.ytmalarm.app.data.alarm.AlarmRepository
 import com.ytmalarm.app.data.alarm.RepeatDays
 import com.ytmalarm.app.service.AlarmNotificationHelper
 import com.ytmalarm.app.service.AlarmPlaybackStateHolder
-import com.ytmalarm.app.service.AlarmRingingState
+import com.ytmalarm.app.service.RingingUiState
 import com.ytmalarm.app.service.AlarmScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -35,7 +35,7 @@ data class Phase2TestUiState(
     val scheduledTriggerTimeText: String? = null,
     val statusMessage: String? = null,
     val isStatusError: Boolean = false,
-    val ringingState: AlarmRingingState = AlarmRingingState.Idle,
+    val ringingState: RingingUiState = RingingUiState.Idle,
 )
 
 @HiltViewModel

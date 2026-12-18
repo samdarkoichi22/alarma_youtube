@@ -3,10 +3,13 @@ package com.ytmalarm.app.service.di
 import android.app.NotificationManager
 import android.content.Context
 import android.media.AudioManager
+import com.ytmalarm.app.service.AlarmStreamPlayer
 import com.ytmalarm.app.service.AndroidFallbackAudioController
 import com.ytmalarm.app.service.ElapsedRealtimeClock
+import com.ytmalarm.app.service.ExoPlayerAlarmStreamPlayer
 import com.ytmalarm.app.service.FallbackAudioController
 import com.ytmalarm.app.service.SystemElapsedRealtimeClock
+import com.ytmalarm.app.service.TrackShuffler
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -28,12 +31,21 @@ abstract class ServiceModule {
     ): FallbackAudioController
 
     @Binds
+    abstract fun bindAlarmStreamPlayer(
+        impl: ExoPlayerAlarmStreamPlayer,
+    ): AlarmStreamPlayer
+
+    @Binds
     @Singleton
     abstract fun bindElapsedRealtimeClock(
         impl: SystemElapsedRealtimeClock,
     ): ElapsedRealtimeClock
 
     companion object {
+        @Provides
+        @Singleton
+        fun provideTrackShuffler(): TrackShuffler = TrackShuffler { tracks -> tracks.shuffled() }
+
         @Provides
         @Singleton
         @IoDispatcher

@@ -7,17 +7,26 @@
     <string name="alarm_notification_channel_description">Notificaciones de alta prioridad para alarmas sonando</string>
     <string name="alarm_notification_default_title">Alarma sonando</string>
     <string name="alarm_notification_default_text">Tono predeterminado • Auto-apagado en %1$d min</string>
+    <string name="alarm_notification_loading_text">Conectando con YouTube Music…</string>
     <string name="alarm_notification_fading_text">Deteniendo alarma…</string>
     <string name="alarm_notification_action_stop">Detener</string>
 
     <!-- Ringing screen -->
     <string name="ringing_default_label">Alarma</string>
+    <string name="ringing_loading_playlist">Conectando con YouTube Music…</string>
     <string name="ringing_fallback_badge_offline">Sin conexión — Tono predeterminado</string>
     <string name="ringing_fallback_badge_system">Tono predeterminado</string>
+    <string name="ringing_fallback_badge_session_expired">Sesión expirada — Tono predeterminado</string>
+    <string name="ringing_fallback_badge_empty_playlist">Playlist vacía — Tono predeterminado</string>
+    <string name="ringing_fallback_badge_timeout">Tiempo agotado — Tono predeterminado</string>
+    <string name="ringing_fallback_badge_error">Error de reproducción — Tono predeterminado</string>
     <string name="ringing_auto_stop_countdown">Se detiene automáticamente en %1$s</string>
     <string name="ringing_fading_out">Deteniendo alarma…</string>
+    <string name="ringing_next_track_button">Siguiente canción</string>
+    <string name="ringing_switching_track">Cambiando canción…</string>
     <string name="ringing_stop_button">DETENER ALARMA</string>
     <string name="ringing_alarm_icon_description">Alarma activa</string>
+    <string name="ringing_track_artwork_description">Carátula de %1$s</string>
 
     <!-- Phase 2 temporary test screen -->
     <string name="phase2_title">YTMAlarm</string>

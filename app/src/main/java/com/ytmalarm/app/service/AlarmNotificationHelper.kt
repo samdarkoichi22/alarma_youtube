@@ -46,6 +46,7 @@ class AlarmNotificationHelper @Inject constructor(
         label: String,
         durationMinutes: Int,
         isFadingOut: Boolean,
+        contentTextOverride: String? = null,
     ): Notification {
         ensureChannelCreated()
 
@@ -55,10 +56,10 @@ class AlarmNotificationHelper @Inject constructor(
         val title = label.ifBlank {
             context.getString(R.string.alarm_notification_default_title)
         }
-        val contentText = if (isFadingOut) {
-            context.getString(R.string.alarm_notification_fading_text)
-        } else {
-            context.getString(R.string.alarm_notification_default_text, durationMinutes)
+        val contentText = when {
+            isFadingOut -> context.getString(R.string.alarm_notification_fading_text)
+            !contentTextOverride.isNullOrBlank() -> contentTextOverride
+            else -> context.getString(R.string.alarm_notification_default_text, durationMinutes)
         }
 
         return NotificationCompat.Builder(context, CHANNEL_ID)

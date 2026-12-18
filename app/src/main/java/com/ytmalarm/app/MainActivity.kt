@@ -62,7 +62,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ytmalarm.app.service.AlarmPlaybackService
-import com.ytmalarm.app.service.AlarmRingingState
+import com.ytmalarm.app.service.RingingUiState
 import com.ytmalarm.app.ui.navigation.AppNavHost
 import com.ytmalarm.app.ui.ringing.AlarmRingingActivity
 import com.ytmalarm.app.ui.theme.YtmAlarmColors
@@ -177,7 +177,7 @@ private fun Phase2TestScreen(
     // Automatically open AlarmRingingActivity once per ringing session if the app is in foreground.
     var lastLaunchedSessionId by rememberSaveable { mutableLongStateOf(-1L) }
     val latestOnOpenRingingScreen by rememberUpdatedState(onOpenRingingScreen)
-    val activeSessionId = (state.ringingState as? AlarmRingingState.Active)?.sessionId
+    val activeSessionId = (state.ringingState as? RingingUiState.Active)?.sessionId
     LaunchedEffect(activeSessionId) {
         if (activeSessionId != null && activeSessionId != lastLaunchedSessionId) {
             lastLaunchedSessionId = activeSessionId
@@ -241,7 +241,7 @@ fun Phase2TestContent(
                 )
             }
 
-            if (state.ringingState is AlarmRingingState.Active) {
+            if (state.ringingState is RingingUiState.Active) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = YtmAlarmColors.PrimaryAccent.copy(alpha = 0.16f),

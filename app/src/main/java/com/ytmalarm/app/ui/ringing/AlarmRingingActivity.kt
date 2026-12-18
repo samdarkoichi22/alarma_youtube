@@ -12,14 +12,15 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ytmalarm.app.service.AlarmPlaybackService
 import com.ytmalarm.app.service.AlarmPlaybackStateHolder
-import com.ytmalarm.app.service.AlarmRingingState
+import com.ytmalarm.app.service.RingingUiState
 import com.ytmalarm.app.ui.theme.YtmAlarmTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 /**
- * Full-screen alarm UI displayed over the lock screen when an alarm fires.
- * Closes automatically when [AlarmPlaybackService] transitions back to [AlarmRingingState.Idle].
+ * Full-screen alarm UI (Pantalla 5) displayed over the lock screen when an alarm fires.
+ * Observes `StateFlow<RingingUiState>` exposed from [AlarmPlaybackService] via
+ * [AlarmPlaybackStateHolder] and closes automatically on transition back to [RingingUiState.Idle].
  */
 @AndroidEntryPoint
 class AlarmRingingActivity : ComponentActivity() {
@@ -35,7 +36,7 @@ class AlarmRingingActivity : ComponentActivity() {
         setContent {
             YtmAlarmTheme {
                 val ringingState by alarmPlaybackStateHolder.state.collectAsStateWithLifecycle()
-                val isIdle = ringingState is AlarmRingingState.Idle
+                val isIdle = ringingState is RingingUiState.Idle
 
                 BackHandler(enabled = !isIdle) {
                     // Require an explicit tap on DETENER ALARMA to dismiss while ringing.
@@ -48,13 +49,14 @@ class AlarmRingingActivity : ComponentActivity() {
                 }
 
                 when (val activeState = ringingState) {
-                    is AlarmRingingState.Active -> {
+                    is RingingUiState.Active -> {
                         AlarmRingingScreen(
                             state = activeState,
                             onStopAlarm = ::stopActiveAlarm,
+                            onSkipNext = ::skipToNextTrack,
                         )
                     }
-                    AlarmRingingState.Idle -> Unit
+                    RingingUiState.Idle -> Unit
                 }
             }
         }
@@ -81,8 +83,17 @@ class AlarmRingingActivity : ComponentActivity() {
         } catch (_: Exception) {
             // Service may already be stopped.
         }
-        if (alarmPlaybackStateHolder.state.value is AlarmRingingState.Idle) {
+        if (alarmPlaybackStateHolder.state.value is RingingUiState.Idle) {
             finishAndRemoveTask()
+        }
+    }
+
+    private fun skipToNextTrack() {
+        val skipIntent = AlarmPlaybackService.createSkipNextIntent(this)
+        try {
+            startService(skipIntent)
+        } catch (_: Exception) {
+            // Service may already be stopped.
         }
     }
 }
