@@ -169,6 +169,12 @@ class AlarmRepositoryTest {
             return alarm.createdAtEpochMs + 60_000L
         }
 
+        override fun scheduleExactTrigger(alarmId: Long, triggerAtMillis: Long): Long? {
+            if (!exactAlarmsAllowed) return null
+            scheduledIds.add(alarmId)
+            return triggerAtMillis
+        }
+
         override fun cancel(alarmId: Long) {
             cancelledIds.add(alarmId)
         }

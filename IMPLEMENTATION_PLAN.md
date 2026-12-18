@@ -43,17 +43,17 @@
 
 **Objetivo:** Una alarma 100% confiable que suena con el tono predeterminado del teléfono sobre pantalla bloqueada y se detiene sola al terminar su duración. (Aún sin YouTube Music, para aislar y perfeccionar la confiabilidad).
 
-- [ ] **2.1** Implementar `AlarmReceiver` (`BroadcastReceiver`):
+- [x] **2.1** Implementar `AlarmReceiver` (`BroadcastReceiver`):
   - Adquiere `PARTIAL_WAKE_LOCK` temporal (10 s) y arranca `AlarmPlaybackService` vía `startForegroundService()`.
-- [ ] **2.2** Implementar `BootReceiver` para reprogramar todas las alarmas activas (`isEnabled == true`) tras reinicio o cambio de hora/zona horaria.
-- [ ] **2.3** Implementar `FallbackAudioController`:
+- [x] **2.2** Implementar `BootReceiver` para reprogramar todas las alarmas activas (`isEnabled == true`) tras reinicio o cambio de hora/zona horaria.
+- [x] **2.3** Implementar `FallbackAudioController`:
   - Obtiene `RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)` (con respaldo a `TYPE_NOTIFICATION` / `TYPE_RINGTONE`).
   - Reproduce en bucle usando `MediaPlayer` o `ExoPlayer` configurado con `AudioAttributes.USAGE_ALARM`.
-- [ ] **2.4** Implementar `AlarmPlaybackService` (`ForegroundService` tipo `mediaPlayback`):
+- [x] **2.4** Implementar `AlarmPlaybackService` (`ForegroundService` tipo `mediaPlayback`):
   - Construye notificación de alta prioridad (`IMPORTANCE_HIGH`, `CATEGORY_ALARM`) con `setFullScreenIntent()` apuntando a `AlarmRingingActivity` y acción rápida "Detener".
   - Implementa temporizador de auto-apagado basado en `durationMinutes` (`elapsedRealtime`) con fade-out de 2 s y cierre limpio.
   - Al finalizar (manual o automáticamente): desactiva la alarma si `repeatDaysBitmask == 0`, o la reprograma para la próxima ocurrencia si es recurrente.
-- [ ] **2.5** Implementar `AlarmRingingActivity` (Compose) con `setShowWhenLocked(true)`, `setTurnScreenOn(true)`, hora gigante, contador regresivo de auto-apagado y botón "DETENER ALARMA".
+- [x] **2.5** Implementar `AlarmRingingActivity` (Compose) con `setShowWhenLocked(true)`, `setTurnScreenOn(true)`, hora gigante, contador regresivo de auto-apagado y botón "DETENER ALARMA".
 - **Criterio de salida:** Prueba real en el celular con pantalla apagada/bloqueada y en modo silencio: la alarma suena a la hora exacta, enciende la pantalla y se detiene sola al cumplirse `durationMinutes` (ej. 1 minuto) o al pulsar Detener.
 
 ---

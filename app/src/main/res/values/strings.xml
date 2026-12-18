@@ -1,4 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">YTMAlarm</string>
+
+    <!-- Notification -->
+    <string name="alarm_notification_channel_name">Alarmas activas</string>
+    <string name="alarm_notification_channel_description">Notificaciones de alta prioridad para alarmas sonando</string>
+    <string name="alarm_notification_default_title">Alarma sonando</string>
+    <string name="alarm_notification_default_text">Tono predeterminado • Auto-apagado en %1$d min</string>
+    <string name="alarm_notification_fading_text">Deteniendo alarma…</string>
+    <string name="alarm_notification_action_stop">Detener</string>
+
+    <!-- Ringing screen -->
+    <string name="ringing_default_label">Alarma</string>
+    <string name="ringing_fallback_badge_offline">Sin conexión — Tono predeterminado</string>
+    <string name="ringing_fallback_badge_system">Tono predeterminado</string>
+    <string name="ringing_auto_stop_countdown">Se detiene automáticamente en %1$s</string>
+    <string name="ringing_fading_out">Deteniendo alarma…</string>
+    <string name="ringing_stop_button">DETENER ALARMA</string>
+    <string name="ringing_alarm_icon_description">Alarma activa</string>
+
+    <!-- Phase 2 temporary test screen -->
+    <string name="phase2_title">YTMAlarm</string>
+    <string name="phase2_subtitle">Validación Fase 2 — Motor de alarma y tono fallback</string>
+    <string name="phase2_permissions_header">Permisos críticos para prueba real</string>
+    <string name="phase2_permission_notifications">Notificaciones</string>
+    <string name="phase2_permission_exact_alarm">Alarmas exactas</string>
+    <string name="phase2_permission_full_screen">Pantalla bloqueada</string>
+    <string name="phase2_permission_ok">Listo</string>
+    <string name="phase2_permission_grant">Activar</string>
+    <string name="phase2_test_button">Probar alarma en 15 seg</string>
+    <string name="phase2_cancel_test_button">Cancelar alarma de prueba</string>
+    <string name="phase2_test_alarm_label">Alarma de prueba (1 min)</string>
+    <string name="phase2_test_hint">Programa una alarma real de 1 minuto con setAlarmClock(). Bloquea la pantalla tras pulsar para validar el disparo.</string>
+    <string name="phase2_ringing_banner_title">Alarma sonando ahora</string>
+    <string name="phase2_open_ringing_button">Abrir pantalla</string>
 </resources>

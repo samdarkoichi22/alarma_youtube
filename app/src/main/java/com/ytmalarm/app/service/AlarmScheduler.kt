@@ -22,6 +22,12 @@ interface AlarmScheduler {
      */
     fun schedule(alarm: AlarmEntity): Long?
 
+    /**
+     * Schedules [alarmId] at an exact epoch timestamp using [AlarmManager.setAlarmClock].
+     * Returns [triggerAtMillis] on success, or `null` if exact alarm permission is unavailable.
+     */
+    fun scheduleExactTrigger(alarmId: Long, triggerAtMillis: Long): Long?
+
     fun cancel(alarmId: Long)
 }
 
@@ -44,13 +50,17 @@ class AndroidAlarmScheduler @Inject constructor(
             cancel(alarm.id)
             return null
         }
+        val triggerAtMillis = nextTriggerCalculator.calculateNextTriggerEpochMillis(alarm)
+        return scheduleExactTrigger(alarm.id, triggerAtMillis)
+    }
+
+    override fun scheduleExactTrigger(alarmId: Long, triggerAtMillis: Long): Long? {
         if (!canScheduleExactAlarms()) {
             return null
         }
 
-        val triggerAtMillis = nextTriggerCalculator.calculateNextTriggerEpochMillis(alarm)
-        val showPendingIntent = buildShowPendingIntent(alarm.id)
-        val triggerPendingIntent = buildTriggerPendingIntent(alarm.id)
+        val showPendingIntent = buildShowPendingIntent(alarmId)
+        val triggerPendingIntent = buildTriggerPendingIntent(alarmId)
 
         val alarmClockInfo = AlarmManager.AlarmClockInfo(triggerAtMillis, showPendingIntent)
         alarmManager.setAlarmClock(alarmClockInfo, triggerPendingIntent)
