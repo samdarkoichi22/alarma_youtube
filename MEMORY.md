@@ -4,7 +4,7 @@
 
 ## Estado Actual
 
-- **Fase activa:** Fase 0 completada (pendiente verificación en CI tras primer `git push` a `main`). Lista para iniciar Fase 1.
+- **Fase activa:** Fase 1 implementada (tareas 1.1–1.4; pendiente validación `./gradlew testDebugUnitTest assembleDebug` en GitHub Actions por ausencia de Android SDK local). Lista para iniciar Fase 2.
 - **Último build APK exitoso:** Pendiente de ejecución en GitHub Actions (sin Android SDK local).
 - **Versión actual:** `0.1.0-alpha` (`versionCode = 1`).
 
@@ -63,3 +63,4 @@
 
 - **[Inicialización]:** Creados `AGENTS.md`, `MEMORY.md`, `DESIGN.md` e `IMPLEMENTATION_PLAN.md`. Pendiente ejecutar Fase 0.
 - **[Fase 0]:** Configurado proyecto Gradle Kotlin DSL + Version Catalog (`gradle/libs.versions.toml`), Gradle Wrapper `8.13` (`-bin.zip` con checksums verificados), skill `.agents/skills/android-alarm-reliability/SKILL.md`, `AndroidManifest.xml` con los 10 permisos requeridos, `YtmAlarmApplication`, `MainActivity` mínima en Compose, `BootstrapUnitTest` y `.github/workflows/build-apk.yml`. Pendiente primer `git push` para validar el workflow en GitHub Actions.
+- **[Fase 1]:** Implementada persistencia Room (`AlarmEntity`, `CachedPlaylistEntity`, `AlarmDao`, `PlaylistDao`, `AppDatabase`, `DatabaseModule`), motor puro `NextTriggerCalculator` + `RepeatDays` con 18 unit tests en `NextTriggerCalculatorTest` (cubre "Solo hoy", misma hora exacta, segundos > 0, medianoche, fin de mes/año, bisiesto, recurrencia múltiple y DST spring-forward/fall-back), `AndroidAlarmScheduler` (`AlarmManager.setAlarmClock()` + `PendingIntent` determinístico por `alarmId` con `FLAG_UPDATE_CURRENT or FLAG_IMMUTABLE`), `DefaultAlarmRepository` + `AlarmModule` y 6 unit tests en `AlarmRepositoryTest`. Pendiente ejecutar `./gradlew testDebugUnitTest assembleDebug` en CI (sin Android SDK local).

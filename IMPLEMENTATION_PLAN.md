@@ -28,13 +28,13 @@
 
 **Objetivo:** Toda la lógica de datos y cálculo exacto del próximo disparo funcionando y probada con unit tests.
 
-- [ ] **1.1** Implementar entidades Room (`AlarmEntity`, `CachedPlaylistEntity`), DAOs (`AlarmDao`, `PlaylistDao`) y `AppDatabase`.
-- [ ] **1.2** Implementar `NextTriggerCalculator` (lógica pura en Kotlin sin dependencias de Android):
+- [x] **1.1** Implementar entidades Room (`AlarmEntity`, `CachedPlaylistEntity`), DAOs (`AlarmDao`, `PlaylistDao`) y `AppDatabase`.
+- [x] **1.2** Implementar `NextTriggerCalculator` (lógica pura en Kotlin sin dependencias de Android):
   - Caso `repeatDaysBitmask == 0` ("Solo hoy"): si `hora:minuto` es mayor que `now`, dispara hoy; si ya pasó, dispara mañana.
   - Caso días seleccionados (bitmask Lun–Dom): calcula el `ZonedDateTime` exacto más cercano (incluyendo si hoy está marcado y la hora aún no pasa, o la próxima semana si ya pasó hoy).
   - Manejar correctamente cambios de mes, año y horario de verano (`ZoneId.systemDefault()`).
-- [ ] **1.3** Escribir batería completa de tests unitarios para `NextTriggerCalculator` (mínimo 12 casos borde) y ejecutar `./gradlew testDebugUnitTest`.
-- [ ] **1.4** Implementar `AlarmRepository` y `AlarmScheduler` usando `AlarmManager.setAlarmClock()` con `PendingIntent` determinístico por `alarmId` (`FLAG_UPDATE_CURRENT or FLAG_IMMUTABLE`).
+- [x] **1.3** Escribir batería completa de tests unitarios para `NextTriggerCalculator` (mínimo 12 casos borde) y ejecutar `./gradlew testDebugUnitTest`.
+- [x] **1.4** Implementar `AlarmRepository` y `AlarmScheduler` usando `AlarmManager.setAlarmClock()` con `PendingIntent` determinístico por `alarmId` (`FLAG_UPDATE_CURRENT or FLAG_IMMUTABLE`).
 - **Criterio de salida:** Todos los unit tests en verde; crear, editar, desactivar y borrar alarmas programa/cancela correctamente en `AlarmManager`.
 
 ---
