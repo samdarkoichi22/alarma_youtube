@@ -31,6 +31,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
@@ -62,6 +63,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ytmalarm.app.service.AlarmPlaybackService
 import com.ytmalarm.app.service.AlarmRingingState
+import com.ytmalarm.app.ui.navigation.AppNavHost
 import com.ytmalarm.app.ui.ringing.AlarmRingingActivity
 import com.ytmalarm.app.ui.theme.YtmAlarmColors
 import com.ytmalarm.app.ui.theme.YtmAlarmTheme
@@ -77,12 +79,17 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             YtmAlarmTheme {
-                Phase2TestScreen(
-                    viewModel = viewModel,
-                    onOpenExactAlarmSettings = ::openExactAlarmSettings,
-                    onOpenFullScreenIntentSettings = ::openFullScreenIntentSettings,
-                    onOpenRingingScreen = ::openRingingActivity,
-                    onStopRingingAlarm = ::stopRingingAlarm,
+                AppNavHost(
+                    homeContent = { onOpenYtmAccount ->
+                        Phase2TestScreen(
+                            viewModel = viewModel,
+                            onOpenExactAlarmSettings = ::openExactAlarmSettings,
+                            onOpenFullScreenIntentSettings = ::openFullScreenIntentSettings,
+                            onOpenRingingScreen = ::openRingingActivity,
+                            onStopRingingAlarm = ::stopRingingAlarm,
+                            onOpenYtmAccount = onOpenYtmAccount,
+                        )
+                    },
                 )
             }
         }
@@ -150,6 +157,7 @@ private fun Phase2TestScreen(
     onOpenFullScreenIntentSettings: () -> Unit,
     onOpenRingingScreen: () -> Unit,
     onStopRingingAlarm: () -> Unit,
+    onOpenYtmAccount: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -190,6 +198,7 @@ private fun Phase2TestScreen(
         onCancelTestAlarm = viewModel::cancelTestAlarm,
         onOpenRingingScreen = onOpenRingingScreen,
         onStopRingingAlarm = onStopRingingAlarm,
+        onOpenYtmAccount = onOpenYtmAccount,
         modifier = modifier,
     )
 }
@@ -204,6 +213,7 @@ fun Phase2TestContent(
     onCancelTestAlarm: () -> Unit,
     onOpenRingingScreen: () -> Unit,
     onStopRingingAlarm: () -> Unit,
+    onOpenYtmAccount: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -313,6 +323,27 @@ fun Phase2TestContent(
                         onActionClick = onOpenFullScreenIntentSettings,
                     )
                 }
+            }
+
+            OutlinedButton(
+                onClick = onOpenYtmAccount,
+                shape = RoundedCornerShape(14.dp),
+                border = BorderStroke(1.dp, YtmAlarmColors.Outline),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.LibraryMusic,
+                    contentDescription = null,
+                    tint = YtmAlarmColors.TextPrimary,
+                    modifier = Modifier.size(20.dp),
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.phase3_open_account_button),
+                    color = YtmAlarmColors.TextPrimary,
+                )
             }
 
             Surface(
@@ -474,6 +505,7 @@ private fun Phase2TestContentPreview() {
             onCancelTestAlarm = {},
             onOpenRingingScreen = {},
             onStopRingingAlarm = {},
+            onOpenYtmAccount = {},
         )
     }
 }

@@ -34,4 +34,78 @@
     <string name="phase2_test_hint">Programa una alarma real de 1 minuto con setAlarmClock(). Bloquea la pantalla tras pulsar para validar el disparo.</string>
     <string name="phase2_ringing_banner_title">Alarma sonando ahora</string>
     <string name="phase2_open_ringing_button">Abrir pantalla</string>
+    <string name="phase3_open_account_button">Cuenta de YouTube Music</string>
+
+    <!-- Common -->
+    <string name="common_back">Volver</string>
+    <string name="common_cancel">Cancelar</string>
+
+    <!-- YouTube Music: login -->
+    <string name="ytm_login_title">Iniciar sesión</string>
+    <string name="ytm_login_saving">Guardando sesión cifrada…</string>
+
+    <!-- YouTube Music: account screen -->
+    <string name="ytm_account_title">YouTube Music</string>
+    <string name="ytm_account_disconnected_title">Vincula tu cuenta</string>
+    <string name="ytm_account_disconnected_body">Inicia sesión para leer tus playlists y reproducirlas dentro de la app. La sesión se guarda solo cifrada en tu celular (Android Keystore) y nunca sale de él.</string>
+    <string name="ytm_account_login_button">Iniciar sesión en YouTube Music</string>
+    <string name="ytm_account_status_connected">Conectada</string>
+    <string name="ytm_account_status_expired">Sesión expirada</string>
+    <string name="ytm_account_expired_hint">Sesión expirada — Re-vincular YouTube Music. Mientras tanto, las alarmas sonarán con el tono predeterminado.</string>
+    <string name="ytm_account_relink_button">Re-vincular cuenta</string>
+    <string name="ytm_account_default_name">Cuenta de YouTube Music</string>
+    <string name="ytm_account_avatar_description">Foto de perfil de la cuenta</string>
+    <string name="ytm_account_last_sync">Última sincronización: %1$s</string>
+    <string name="ytm_account_never_synced">Aún sin sincronizar</string>
+    <plurals name="ytm_account_cached_playlists">
+        <item quantity="one">%d playlist guardada</item>
+        <item quantity="other">%d playlists guardadas</item>
+    </plurals>
+    <string name="ytm_account_sync_button">Sincronizar playlists ahora</string>
+    <string name="ytm_account_syncing">Sincronizando…</string>
+    <string name="ytm_account_browse_button">Ver mis playlists</string>
+    <string name="ytm_account_sign_out_button">Cerrar sesión</string>
+    <string name="ytm_account_sign_out_dialog_title">¿Cerrar sesión?</string>
+    <string name="ytm_account_sign_out_dialog_body">Se borrarán la sesión cifrada y las playlists guardadas en este dispositivo. Las alarmas con playlist usarán el tono predeterminado.</string>
+    <string name="ytm_account_sign_out_confirm">Cerrar sesión</string>
+
+    <!-- YouTube Music: status messages -->
+    <plurals name="ytm_message_sync_ok">
+        <item quantity="one">Se sincronizó %d playlist.</item>
+        <item quantity="other">Se sincronizaron %d playlists.</item>
+    </plurals>
+    <string name="ytm_message_login_saved">Sesión guardada de forma segura. Sincronizando…</string>
+    <string name="ytm_message_storage_failed">No se pudo guardar o borrar la sesión de forma segura en este dispositivo.</string>
+    <string name="ytm_message_invalid_login">No se detectó una sesión válida. Inténtalo de nuevo.</string>
+    <string name="ytm_error_session_expired">La sesión expiró. Vuelve a vincular tu cuenta.</string>
+    <string name="ytm_error_no_network">Sin conexión. Se conservan las playlists guardadas.</string>
+    <string name="ytm_error_empty_playlist">La playlist no tiene pistas.</string>
+    <string name="ytm_error_extraction">No se pudo leer YouTube Music. Inténtalo más tarde.</string>
+
+    <!-- YouTube Music: playlist preview -->
+    <string name="ytm_preview_title">Vista previa: %1$s</string>
+    <string name="ytm_preview_loading">Leyendo pistas…</string>
+    <plurals name="ytm_preview_track_count">
+        <item quantity="one">%d pista leída</item>
+        <item quantity="other">%d pistas leídas</item>
+    </plurals>
+    <string name="ytm_preview_dismiss">Ocultar</string>
+
+    <!-- YouTube Music: playlist picker sheet -->
+    <string name="playlist_picker_title">Elegir playlist</string>
+    <string name="playlist_picker_search_hint">Buscar playlist</string>
+    <string name="playlist_picker_clear_search">Limpiar búsqueda</string>
+    <string name="playlist_picker_refresh">Actualizar playlists</string>
+    <string name="playlist_picker_offline_notice">Mostrando playlists guardadas (sin conexión)</string>
+    <string name="playlist_picker_error_cached">No se pudo actualizar. Mostrando playlists guardadas.</string>
+    <string name="playlist_picker_session_expired">Sesión expirada — Re-vincular YouTube Music</string>
+    <string name="playlist_picker_no_session">Vincula tu cuenta de YouTube Music para ver tus playlists.</string>
+    <string name="playlist_picker_empty">Aún no hay playlists guardadas. Desliza hacia abajo para actualizar.</string>
+    <string name="playlist_picker_empty_offline">Sin conexión y sin playlists guardadas todavía.</string>
+    <string name="playlist_picker_no_results">Ninguna playlist coincide con «%1$s».</string>
+    <string name="playlist_thumbnail_description">Carátula de %1$s</string>
+    <plurals name="playlist_track_count">
+        <item quantity="one">%d pista</item>
+        <item quantity="other">%d pistas</item>
+    </plurals>
 </resources>

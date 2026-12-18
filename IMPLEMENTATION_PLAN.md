@@ -62,16 +62,16 @@
 
 **Objetivo:** Conectar la cuenta de YouTube Music del usuario, listar sus playlists y resolver streams de audio directamente dentro de la app.
 
-- [ ] **3.1** Implementar `EncryptedSessionStore`: guarda y recupera cookies de YouTube Music cifradas con Android Keystore (nunca en texto plano ni en logs).
-- [ ] **3.2** Implementar `YtmLoginWebViewScreen`:
+- [x] **3.1** Implementar `EncryptedSessionStore`: guarda y recupera cookies de YouTube Music cifradas con Android Keystore (nunca en texto plano ni en logs).
+- [x] **3.2** Implementar `YtmLoginWebViewScreen`:
   - Carga `https://music.youtube.com` con `CookieManager`.
   - Detecta inicio de sesión exitoso (presencia de `SAPISID` / `__Secure-3PAPISID`), guarda cookies cifradas, limpia sesión del WebView si procede y notifica éxito.
-- [ ] **3.3** Implementar `YtmMusicSourceRepository` usando `InnerTubeX`:
+- [x] **3.3** Implementar `YtmMusicSourceRepository` usando `InnerTubeX`:
   - `syncUserPlaylists()`: obtiene playlists de la librería del usuario y las guarda en `CachedPlaylistEntity` (Room).
   - `getPlaylistTracks(playlistId)`: obtiene lista de `videoId`, título, artista y carátula.
   - `resolveAudioStream(videoId)`: extrae la URL directa del stream de audio de mejor calidad compatible con ExoPlayer (M4A/Opus).
   - Sanitizar excepciones (401/403 -> `SessionExpired`, sin red -> `NoNetwork`, fallo de extracción -> `ExtractionFailed`).
-- [ ] **3.4** Construir `YtmAccountScreen` y `PlaylistPickerSheet` según `DESIGN.md`.
+- [x] **3.4** Construir `YtmAccountScreen` y `PlaylistPickerSheet` según `DESIGN.md`.
 - **Criterio de salida:** Puedes iniciar sesión con tu cuenta de YouTube Music dentro de la app, ver tus playlists personales y obtener las pistas de una playlist seleccionada.
 
 ---
